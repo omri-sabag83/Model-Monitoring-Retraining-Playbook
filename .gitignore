@@ -1,0 +1,10 @@
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
+PLAN*.md
+
+# The dataset is downloaded by data/get_data.py, never committed.
+data/raw/
+
+# Local build helpers (notebook builders, number checks)
+_build/

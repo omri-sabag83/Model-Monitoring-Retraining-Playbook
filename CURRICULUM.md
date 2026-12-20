@@ -1,0 +1,319 @@
+# Model Monitoring & Retraining Playbook — Learning Program
+
+**Goal:** a hands-on command of what happens to a predictive model after it is
+put to use: tracking its performance over time, telling the two kinds of drift
+apart, deciding when the model needs retraining, and showing with real numbers
+whether a retrained model is better. Every part is worked through on real data,
+with the detection code written from scratch.
+
+**Starting point:** a Data Analyst background, with the Scikit-Learn Playbook
+done (train/test splits, random forests, honest evaluation) and the A/B Testing
+Playbook done (confidence intervals, the bootstrap). New ground here: a model's
+life *after* launch, where the data keeps arriving and the world it predicts
+can change.
+
+**Scope boundary:** this is the analyst's side of production models: analysing,
+testing and explaining their performance, and generating leads for improving
+them. Building deployment pipelines, schedulers or monitoring infrastructure is
+production engineering and is out of scope. No dedicated monitoring tools are
+used: every check is written with numpy, pandas, scipy and scikit-learn.
+
+---
+
+## Progress
+
+`🟩⬜⬜⬜⬜⬜⬜⬜` **13% complete (1/8 modules)**
+
+⬜ Not started · 🟨 In progress · 🟩 Completed
+
+| # | Module | Data | Status | Completed On |
+|---|--------|------|--------|---------------|
+| 1 | Why Models Decay | Bike Sharing (shared) | 🟩 Completed | 2026-12-20 |
+| 2 | Data Drift | Bike Sharing (shared) | ⬜ Not started | |
+| 3 | Concept Drift | Bike Sharing (shared) | ⬜ Not started | |
+| 4 | Monitoring Before the Outcomes Arrive | Bike Sharing (shared) | ⬜ Not started | |
+| 5 | Thresholds and Alerts | Bike Sharing (shared) | ⬜ Not started | |
+| 6 | Retraining Strategies | Bike Sharing (shared) | ⬜ Not started | |
+| 7 | Champion vs Challenger | Bike Sharing (shared) | ⬜ Not started | |
+| 8 | Capstone: A Monitoring Report | Bike Sharing (shared) | ⬜ Not started | |
+
+---
+
+## How this program works
+
+Each module has:
+- **Concepts**: what you need to understand, not just recite
+- **Why it matters**: the real-world consequence of not knowing it, in analyst terms
+- **Worked example**: a concrete illustration on real data
+- **Resources**: optional, time-boxed, verified links; the in-module content is
+  designed to be enough on its own
+- **Exercise type**: delivered fully worked and explained, for review (the same
+  convention as the earlier playbooks)
+- **Interview angle**: how it tends to come up in analyst interviews
+
+**Standards applied in every notebook:** findings tagged **Observation** (what
+the data shows), **Hypothesis** (a proposed explanation, not yet tested) or
+**Conclusion** (what the evidence supports). A model is never graded on hours it
+was trained on. Every printed statistic gets a plain-English sentence.
+
+**One shared dataset:** UCI Bike Sharing (Fanaee-T, 2013, licensed CC BY 4.0,
+which allows reuse with attribution). Every hour of Capital Bikeshare, the
+bike-share system of Washington, DC, from 1 January 2011 to 31 December 2012:
+the hour's weather, its time, and the number of bikes rented in it. Why this
+dataset: its two years hold both kinds of drift for real, not planted. The
+seasons move the weather the model sees, and from 2011 to 2012 the system got
+busier at the same weather.
+
+---
+
+## The timeline every module replays
+
+Each step is tagged:
+- **[in real life]**: a step a real team takes with a model in use.
+- **[only in this module]**: a step that is possible only because the whole of
+  2011 and 2012 is already in the file.
+
+1. **[in real life]** A team trains a model on the hours from 1 January to 31 May
+   2011. The model predicts an hour's rentals from its weather and time.
+2. **[in real life]** Before launch, the team grades the model on the hours of June
+   2011, which it never trained on: the **launch check**. Its error is the
+   reference that later months are compared with.
+3. **[in real life]** The model goes live on 1 July 2011. Each day, the real
+   rentals of the day before arrive, so each month the team can grade the month
+   just ended.
+4. **[only in this module]** The 18 live months, July 2011 to December 2012, are
+   already in the file, so a module can grade them all in one go, as if each one
+   had just ended.
+
+The windows and the model are fixed once in `common.py`, so every module uses
+the same hours and the same starting model.
+
+---
+
+## <u>Module 1 — Why Models Decay</u>
+
+**Concepts**
+- A model **in production**: trained once on past data, then used on data that
+  keeps arriving
+- **Monitoring**: grading the model again each month, on that month's real
+  outcomes, against a **reference**: its error at the **launch check** (June 2011), a grade
+  taken before launch on hours the model never trained on
+- Three grades per month: **MAE** (mean absolute error: how far off the
+  predictions are), **bias** (the average error with its sign kept: which way
+  the model leans) and **relative error** (MAE as a share of the month's average
+  rentals)
+- **Decay**: the error rising after launch. Two possible causes: **data drift**
+  (the inputs move) and **concept drift** (the same inputs lead to a different
+  outcome)
+- Is a rise beyond chance? Resampling a month's days gives the range its MAE
+  moves in by chance alone. A month is beyond chance when its whole range sits
+  above the launch check's range
+
+**Why it matters**
+A model's launch grade describes the past. An analyst asked "is the model still
+good?" needs a monthly grade set against that reference, and needs to tell a
+model that got worse from a month that was simply busier.
+
+**Worked example**
+A random forest trained on January to May 2011 predicts rentals per hour. Its
+MAE is 32.7 rentals per hour at the launch check (June 2011), and reaches 134.7
+in October 2012. From October 2011 on, every month's rise is beyond chance. In
+2012 the model predicts too few in 8 or 9 of every 10 hours. June 2011 and June
+2012 had similar temperatures and got similar
+predictions (182.0 and 180.8 rentals per hour on average), but real rentals rose
+from 199.3 to 281.7.
+
+**Resources**
+- [Data Distribution Shifts and Monitoring](https://huyenchip.com/2022/02/07/data-distribution-shifts-and-monitoring.html)
+  (Chip Huyen, 2022, lecture notes for Stanford's course CS 329S, verified).
+  Read the sections "Causes of ML System Failures" and "Types of Data
+  Distribution Shifts", ~40 min.
+
+**Exercise type:** read-the-monitoring-table cases: given the monthly grades,
+find what a statement claims that the grades do not show.
+
+**Interview angle:** "Your model's error went up after launch. How do you tell
+whether the model got worse or the month was just different?" / "What would you
+track for a model that's already in use?"
+
+---
+
+## <u>Module 2 — Data Drift</u>
+
+**Concepts**
+- **Data drift**: the inputs the model meets move away from its training inputs
+- Comparing one month's inputs with a reference period, column by column: the
+  **population stability index** (PSI) and the **Kolmogorov–Smirnov test** (KS),
+  both written by hand
+- Why a test that is "significant" at thousands of hours can flag a shift too
+  small to matter, and what to report instead
+
+**Why it matters**
+Inputs can be checked the day they arrive, long before the outcomes are known.
+Knowing which columns moved, and by how much, is the first lead when a model's
+error rises.
+
+**Worked example**
+Each live month's weather and time columns against the training hours: which
+columns move, in which months, and how the season drives most of it.
+
+**Resources:** chosen and verified when the module is built.
+
+**Exercise type:** drift-or-noise cases: given a column's PSI and test result,
+say whether it moved enough to matter.
+
+**Interview angle:** "How would you check whether the data coming into a model
+has changed?"
+
+---
+
+## <u>Module 3 — Concept Drift</u>
+
+**Concepts**
+- **Concept drift**: hours with the same inputs get a different outcome than
+  before
+- Splitting a month's change in error into the part due to its mix of inputs
+  and the part due to a changed relationship (the rate vs mix split)
+- Mechanism vs real-world cause: the data can show *that* rentals rose at the
+  same weather, not *why*
+
+**Why it matters**
+Data drift and concept drift call for different responses. Retraining fixes an
+outdated relationship; it does not help if the model is simply meeting inputs
+it rarely saw.
+
+**Worked example**
+The same weather and time, one year apart: how much of the error's growth comes
+from a changed relationship, and how much from the season's mix of hours.
+
+**Resources:** chosen and verified when the module is built.
+
+**Exercise type:** which-drift-is-it cases.
+
+**Interview angle:** "What's the difference between data drift and concept
+drift, and why does it matter which one you have?"
+
+---
+
+## <u>Module 4 — Monitoring Before the Outcomes Arrive</u>
+
+**Concepts**
+- Outcomes often arrive late (a loan defaults months after it is granted)
+- What can be watched in the meantime: the inputs, and the distribution of the
+  model's own predictions
+- What those early signals can and cannot warn about
+
+**Why it matters**
+In many real uses, waiting for the outcomes means finding a broken model months
+too late. An analyst needs to know which early signals to trust.
+
+**Worked example**
+**[only in this module]** The rentals are held back, as if they arrived months
+late: what the predictions and inputs alone would have flagged, compared with
+what the real error later showed.
+
+**Resources:** chosen and verified when the module is built.
+
+**Exercise type:** early-warning cases.
+
+**Interview angle:** "The outcomes take six months to arrive. How do you monitor
+the model until then?"
+
+---
+
+## <u>Module 5 — Thresholds and Alerts</u>
+
+**Concepts**
+- Setting a threshold for "the model has decayed" from the launch period's own
+  ups and downs
+- False alarms vs late alarms: the trade-off every threshold makes
+- Season: a month can look worse only because it is a different time of year
+
+**Why it matters**
+An alert that fires every month gets ignored; one that never fires misses the
+decay. The threshold is a choice that must be justified with numbers.
+
+**Worked example**
+Thresholds of different strictness applied to the 18 live months: when each
+would have fired, and how often it would have fired with no decay at all.
+
+**Resources:** chosen and verified when the module is built.
+
+**Exercise type:** set-the-threshold cases.
+
+**Interview angle:** "How would you decide when a model's performance drop is
+big enough to act on?"
+
+---
+
+## <u>Module 6 — Retraining Strategies</u>
+
+**Concepts**
+- Retraining = fitting the same kind of model again on newer data
+- Never vs on a schedule (every month, every quarter) vs when an alert fires
+- Which hours to train on: all history, or a recent window only
+- The trade-offs: error, number of retrainings, and stability of the predictions
+
+**Why it matters**
+"Just retrain it" is not a plan. How often, on which data and on what signal
+are decisions with costs, and they can be compared on past data before any is
+chosen.
+
+**Worked example**
+Real re-fits on the bike data: each strategy replayed over the 18 live months,
+with its error month by month next to the model that was never retrained.
+
+**Resources:** chosen and verified when the module is built.
+
+**Exercise type:** pick-the-strategy cases.
+
+**Interview angle:** "How often should this model be retrained, and how would
+you decide?"
+
+---
+
+## <u>Module 7 — Champion vs Challenger</u>
+
+**Concepts**
+- The **champion** (the model in use) and a **challenger** (a retrained or new
+  model), graded on the same hours neither trained on
+- Whether the challenger's lead is beyond chance: the bootstrap
+- A swap rule written before the comparison is run
+
+**Why it matters**
+A retrained model is not better by default. Swapping models on a lead that luck
+alone can produce adds risk without adding value.
+
+**Worked example**
+The model in use against a retrained challenger, on the same later months: the
+gap, its range under resampling, and the decision the rule gives.
+
+**Resources:** chosen and verified when the module is built.
+
+**Exercise type:** swap-or-keep cases.
+
+**Interview angle:** "A data scientist says the new model is better. What do you
+check before it replaces the old one?"
+
+---
+
+## <u>Module 8 — Capstone: A Monitoring Report</u>
+
+**Concepts**
+- One month's monitoring report, built from Modules 1 to 7: what changed, why,
+  how sure we are, and what to do
+- Research leads: what the report suggests trying next to improve the model
+
+**Why it matters**
+The analyst's output is not a chart but a decision and the evidence for it,
+written for the team that owns the model.
+
+**Worked example**
+A monitoring report for one chosen live month, start to finish.
+
+**Resources:** chosen and verified when the module is built.
+
+**Exercise type:** the report itself, delivered fully worked.
+
+**Interview angle:** "Walk me through how you'd report on a model's performance
+to the team that owns it."
