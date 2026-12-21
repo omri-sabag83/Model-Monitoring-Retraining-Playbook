@@ -22,14 +22,14 @@ used: every check is written with numpy, pandas, scipy and scikit-learn.
 
 ## Progress
 
-`🟩⬜⬜⬜⬜⬜⬜⬜` **13% complete (1/8 modules)**
+`🟩🟩⬜⬜⬜⬜⬜⬜` **25% complete (2/8 modules)**
 
 ⬜ Not started · 🟨 In progress · 🟩 Completed
 
 | # | Module | Data | Status | Completed On |
 |---|--------|------|--------|---------------|
 | 1 | Why Models Decay | Bike Sharing (shared) | 🟩 Completed | 2026-12-20 |
-| 2 | Data Drift | Bike Sharing (shared) | ⬜ Not started | |
+| 2 | Data Drift | Bike Sharing (shared) | 🟩 Completed | 2026-12-21 |
 | 3 | Concept Drift | Bike Sharing (shared) | ⬜ Not started | |
 | 4 | Monitoring Before the Outcomes Arrive | Bike Sharing (shared) | ⬜ Not started | |
 | 5 | Thresholds and Alerts | Bike Sharing (shared) | ⬜ Not started | |
@@ -145,8 +145,10 @@ track for a model that's already in use?"
 - Comparing one month's inputs with a reference period, column by column: the
   **population stability index** (PSI) and the **Kolmogorov–Smirnov test** (KS),
   both written by hand
-- Why a test that is "significant" at thousands of hours can flag a shift too
-  small to matter, and what to report instead
+- Why a test that is "significant" at hundreds of hours a month can flag a shift
+  too small to matter, and what to report instead
+- A line for size that fits the reference: the **reference's own spread**, each
+  of the reference's months against the whole reference
 
 **Why it matters**
 Inputs can be checked the day they arrive, long before the outcomes are known.
@@ -154,13 +156,35 @@ Knowing which columns moved, and by how much, is the first lead when a model's
 error rises.
 
 **Worked example**
-Each live month's weather and time columns against the training hours: which
-columns move, in which months, and how the season drives most of it.
+Each graded month's inputs against the training hours (January to May 2011).
+Temperature's PSI is above the usual 0.10 line in every graded month, but so are
+the training hours' own months against the whole training period (0.55 to 3.56).
+Above that spread, temperature drifted in 9 months: the summers of both years.
+The time columns stay near 0. The drift does not follow the decay (the MAE rising
+after launch): July 2011, with the largest temperature PSI, has an MAE of 36.0
+rentals per hour, and the highest MAE, 134.7 (October 2012), is in a month within
+the spread. In March 2012, humidity's cumulative
+share of hours is never more than 0.065 from the training hours' (the KS gap, D):
+smaller than any training month's own gap, yet it gets a p-value of 0.011 at the
+month's 743 hours (0.81 at 100 hours).
 
-**Resources:** chosen and verified when the module is built.
+**Resources**
+- [Data Distribution Shifts and Monitoring](https://huyenchip.com/2022/02/07/data-distribution-shifts-and-monitoring.html)
+  (Chip Huyen, 2022, verified). Read the section "Detecting Data Distribution
+  Shifts" (its parts "Statistical methods" and "Time scale windows for detecting
+  shifts"), ~10 min.
+- [Kolmogorov-Smirnov Goodness-of-Fit Test](https://www.itl.nist.gov/div898/handbook/eda/section3/eda35g.htm)
+  (NIST/SEMATECH e-Handbook of Statistical Methods, section 1.3.5.16, verified).
+  Read "Definition" and "Characteristics and Limitations of the K-S Test",
+  ~10 min. It describes the one-sample version; this module uses the two-sample
+  version, which compares two sets of hours the same way.
+- [Statistical Properties of Population Stability Index](https://scholarworks.wmich.edu/dissertations/3208)
+  (Bilal Yurdakul, Western Michigan University, 2018, verified). Read the
+  abstract only, ~3 min: the PSI rules of thumb, and why they are conventions,
+  not tests.
 
-**Exercise type:** drift-or-noise cases: given a column's PSI and test result,
-say whether it moved enough to matter.
+**Exercise type:** drift-or-noise statements: given a claim about a column's PSI
+or test result, find what it claims that the output does not show.
 
 **Interview angle:** "How would you check whether the data coming into a model
 has changed?"

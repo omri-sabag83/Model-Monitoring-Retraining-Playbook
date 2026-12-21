@@ -11,6 +11,7 @@ The program, progress table and per-module detail are in
 | # | Notebook | Topic |
 |---|----------|-------|
 | 1 | `01_why_models_decay.ipynb` | Monthly grades against a launch check: MAE, bias, relative error; is the decay beyond chance? |
+| 2 | `02_data_drift.ipynb` | Did the inputs move? PSI and KS test by hand against the training months' own spread; why a p-value flags tiny gaps at hundreds of hours |
 
 ## Dataset
 
