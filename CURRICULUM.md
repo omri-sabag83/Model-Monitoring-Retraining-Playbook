@@ -22,7 +22,7 @@ used: every check is written with numpy, pandas, scipy and scikit-learn.
 
 ## Progress
 
-`🟩🟩⬜⬜⬜⬜⬜⬜` **25% complete (2/8 modules)**
+`🟩🟩🟩⬜⬜⬜⬜⬜` **38% complete (3/8 modules)**
 
 ⬜ Not started · 🟨 In progress · 🟩 Completed
 
@@ -30,7 +30,7 @@ used: every check is written with numpy, pandas, scipy and scikit-learn.
 |---|--------|------|--------|---------------|
 | 1 | Why Models Decay | Bike Sharing (shared) | 🟩 Completed | 2026-12-20 |
 | 2 | Data Drift | Bike Sharing (shared) | 🟩 Completed | 2026-12-21 |
-| 3 | Concept Drift | Bike Sharing (shared) | ⬜ Not started | |
+| 3 | Concept Drift | Bike Sharing (shared) | 🟩 Completed | 2026-12-23 |
 | 4 | Monitoring Before the Outcomes Arrive | Bike Sharing (shared) | ⬜ Not started | |
 | 5 | Thresholds and Alerts | Bike Sharing (shared) | ⬜ Not started | |
 | 6 | Retraining Strategies | Bike Sharing (shared) | ⬜ Not started | |
@@ -198,21 +198,34 @@ has changed?"
   before
 - Splitting a month's change in error into the part due to its mix of inputs
   and the part due to a changed relationship (the rate vs mix split)
-- Mechanism vs real-world cause: the data can show *that* rentals rose at the
-  same weather, not *why*
+- Mechanism vs real-world cause: the data can show *that* rentals rose for the
+  same kind of hour, not *why*
 
 **Why it matters**
-Data drift and concept drift call for different responses. Retraining fixes an
-outdated relationship; it does not help if the model is simply meeting inputs
-it rarely saw.
+Data drift and concept drift call for different responses. Under concept drift
+the relationship the model learned is out of date, so it must be trained again
+on newer data, even for inputs it saw often. Under data drift alone the
+relationship still holds: the model needs examples only of the inputs it rarely
+saw.
 
 **Worked example**
-The same weather and time, one year apart: how much of the error's growth comes
-from a changed relationship, and how much from the season's mix of hours.
+Each month of June to December 2011 against the same month of 2012, the hours
+split into 48 groups (hour of the day × working day or not). In September the
+MAE rose from 37.6 to 127.5 rentals per hour: the change in the groups' shares
+of hours (the mix) moved it by −1.0, the change inside the groups (the rate) by
++90.9. In all 7 pairs the mix moves the MAE by at most 1.0 either way. In
+September 2012 every one of the 48 groups had more rentals than a year earlier,
+while the model's predictions for them barely moved: far more rentals than the
+learned relationship gives for those hours.
 
-**Resources:** chosen and verified when the module is built.
+**Resources**
+- [Data Distribution Shifts and Monitoring](https://huyenchip.com/2022/02/07/data-distribution-shifts-and-monitoring.html)
+  (Chip Huyen, 2022, verified). Read the section "Types of Data Distribution
+  Shifts", ~7 min: covariate shift (her name for data drift), label shift, and
+  concept drift, "same input, different output".
 
-**Exercise type:** which-drift-is-it cases.
+**Exercise type:** which-drift-is-it cases: given a claim about why the error
+rose, find what it claims that the output does not show.
 
 **Interview angle:** "What's the difference between data drift and concept
 drift, and why does it matter which one you have?"
