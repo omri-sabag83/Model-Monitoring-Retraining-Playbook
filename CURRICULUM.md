@@ -22,7 +22,7 @@ used: every check is written with numpy, pandas, scipy and scikit-learn.
 
 ## Progress
 
-`🟩🟩🟩⬜⬜⬜⬜⬜` **38% complete (3/8 modules)**
+`🟩🟩🟩🟩⬜⬜⬜⬜` **50% complete (4/8 modules)**
 
 ⬜ Not started · 🟨 In progress · 🟩 Completed
 
@@ -31,7 +31,7 @@ used: every check is written with numpy, pandas, scipy and scikit-learn.
 | 1 | Why Models Decay | Bike Sharing (shared) | 🟩 Completed | 2026-12-20 |
 | 2 | Data Drift | Bike Sharing (shared) | 🟩 Completed | 2026-12-21 |
 | 3 | Concept Drift | Bike Sharing (shared) | 🟩 Completed | 2026-12-23 |
-| 4 | Monitoring Before the Outcomes Arrive | Bike Sharing (shared) | ⬜ Not started | |
+| 4 | Monitoring Before the Outcomes Arrive | Bike Sharing (shared) | 🟩 Completed | 2026-12-23 |
 | 5 | Thresholds and Alerts | Bike Sharing (shared) | ⬜ Not started | |
 | 6 | Retraining Strategies | Bike Sharing (shared) | ⬜ Not started | |
 | 7 | Champion vs Challenger | Bike Sharing (shared) | ⬜ Not started | |
@@ -245,13 +245,22 @@ In many real uses, waiting for the outcomes means finding a broken model months
 too late. An analyst needs to know which early signals to trust.
 
 **Worked example**
-**[only in this module]** The rentals are held back, as if they arrived months
-late: what the predictions and inputs alone would have flagged, compared with
-what the real error later showed.
+**[only in this module]** The rentals of the 18 live months are held back, as if
+they arrived months late. Before they arrive, the inputs raise an alarm in 14
+months and the mix of the model's predictions in 2, the two Julys; the average
+prediction of each month from June to December 2012 is within 13.5 rentals per
+hour of the same month of 2011. Once the rentals arrive, 15 months turn out to have decayed: a
+month with an alarm from the inputs decayed no more often than a month without
+one, and the predictions' mix caught 1 of the 15.
 
-**Resources:** chosen and verified when the module is built.
+**Resources**
+- [Data Distribution Shifts and Monitoring](https://huyenchip.com/2022/02/07/data-distribution-shifts-and-monitoring.html)
+  (Chip Huyen, 2022, verified). Read the section "Natural Labels and Feedback
+  Loop", ~4 min: how long the outcomes take to arrive (the feedback loop length),
+  and why outcomes that take weeks or months do not help to find a problem early.
 
-**Exercise type:** early-warning cases.
+**Exercise type:** early-warning cases: given a claim about what an early signal
+showed, find what it claims that the output does not show.
 
 **Interview angle:** "The outcomes take six months to arrive. How do you monitor
 the model until then?"
