@@ -22,7 +22,7 @@ used: every check is written with numpy, pandas, scipy and scikit-learn.
 
 ## Progress
 
-`🟩🟩🟩🟩⬜⬜⬜⬜` **50% complete (4/8 modules)**
+`🟩🟩🟩🟩🟩⬜⬜⬜` **62% complete (5/8 modules)**
 
 ⬜ Not started · 🟨 In progress · 🟩 Completed
 
@@ -32,7 +32,7 @@ used: every check is written with numpy, pandas, scipy and scikit-learn.
 | 2 | Data Drift | Bike Sharing (shared) | 🟩 Completed | 2026-12-21 |
 | 3 | Concept Drift | Bike Sharing (shared) | 🟩 Completed | 2026-12-23 |
 | 4 | Monitoring Before the Outcomes Arrive | Bike Sharing (shared) | 🟩 Completed | 2026-12-23 |
-| 5 | Thresholds and Alerts | Bike Sharing (shared) | ⬜ Not started | |
+| 5 | Thresholds and Alerts | Bike Sharing (shared) | 🟩 Completed | 2026-12-25 |
 | 6 | Retraining Strategies | Bike Sharing (shared) | ⬜ Not started | |
 | 7 | Champion vs Challenger | Bike Sharing (shared) | ⬜ Not started | |
 | 8 | Capstone: A Monitoring Report | Bike Sharing (shared) | ⬜ Not started | |
@@ -273,6 +273,8 @@ the model until then?"
 - Setting a threshold for "the model has decayed" from the launch period's own
   ups and downs
 - False alarms vs late alarms: the trade-off every threshold makes
+- Choosing a threshold by the cost of each mistake: only the ratio of the 2
+  costs decides
 - Season: a month can look worse only because it is a different time of year
 
 **Why it matters**
@@ -280,10 +282,25 @@ An alert that fires every month gets ignored; one that never fires misses the
 decay. The threshold is a choice that must be justified with numbers.
 
 **Worked example**
-Thresholds of different strictness applied to the 18 live months: when each
-would have fired, and how often it would have fired with no decay at all.
+2,000 months built from June 2011's days, none of them decayed, give 4
+thresholds on a month's MAE, from the 90th percentile (35.34 rentals per hour) to the 100th percentile (39.87). In the 18 live months every threshold fires from
+October 2011 on; they differ only in July to September 2011. On built years, 12
+months with no decay and then 12 with a decay that starts small, the 95th
+percentile fires falsely in 0.47 of the no-decay years and catches the decay after
+2.00 months on average; the 100th percentile fires falsely in 0.01 of them and
+waits 3.30 months. Priced, the 2 mistakes pick the rule by the ratio of their
+costs alone: the 100th percentile is cheapest while 1 month of decay costs less
+than 0.18 false alarms, the 90th percentile once it costs more than 2.55. A month only 1.3 times busier than June,
+with no decay, crosses every MAE line.
 
-**Resources:** chosen and verified when the module is built.
+**Resources**
+- [Alerting on SLOs](https://sre.google/workbook/alerting-on-slos/)
+  (Google's Site Reliability Workbook, chapter 5, 2018, verified; an SLO, service
+  level objective, is a target for how reliable a service must be). Read the
+  section "Alerting Considerations", ~2 min: the 4 things to weigh in any alert,
+  precision (the share of alerts that were real), recall (the share of real
+  problems alerted), detection time (how soon the alert fires) and reset time (how
+  long it keeps firing after the problem is fixed).
 
 **Exercise type:** set-the-threshold cases.
 
