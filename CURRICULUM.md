@@ -22,7 +22,7 @@ used: every check is written with numpy, pandas, scipy and scikit-learn.
 
 ## Progress
 
-`🟩🟩🟩🟩🟩⬜⬜⬜` **62% complete (5/8 modules)**
+`🟩🟩🟩🟩🟩🟩⬜⬜` **75% complete (6/8 modules)**
 
 ⬜ Not started · 🟨 In progress · 🟩 Completed
 
@@ -33,7 +33,7 @@ used: every check is written with numpy, pandas, scipy and scikit-learn.
 | 3 | Concept Drift | Bike Sharing (shared) | 🟩 Completed | 2026-12-23 |
 | 4 | Monitoring Before the Outcomes Arrive | Bike Sharing (shared) | 🟩 Completed | 2026-12-23 |
 | 5 | Thresholds and Alerts | Bike Sharing (shared) | 🟩 Completed | 2026-12-25 |
-| 6 | Retraining Strategies | Bike Sharing (shared) | ⬜ Not started | |
+| 6 | Retraining Strategies | Bike Sharing (shared) | 🟩 Completed | 2026-12-26 |
 | 7 | Champion vs Challenger | Bike Sharing (shared) | ⬜ Not started | |
 | 8 | Capstone: A Monitoring Report | Bike Sharing (shared) | ⬜ Not started | |
 
@@ -126,8 +126,8 @@ from 199.3 to 281.7.
 **Resources**
 - [Data Distribution Shifts and Monitoring](https://huyenchip.com/2022/02/07/data-distribution-shifts-and-monitoring.html)
   (Chip Huyen, 2022, lecture notes for Stanford's course CS 329S, verified).
-  Read the sections "Causes of ML System Failures" and "Types of Data
-  Distribution Shifts", ~40 min.
+  Read the sections *Causes of ML System Failures* and *Types of Data
+  Distribution Shifts*, ~40 min.
 
 **Exercise type:** read-the-monitoring-table cases: given the monthly grades,
 find what a statement claims that the grades do not show.
@@ -170,12 +170,12 @@ month's 743 hours (0.81 at 100 hours).
 
 **Resources**
 - [Data Distribution Shifts and Monitoring](https://huyenchip.com/2022/02/07/data-distribution-shifts-and-monitoring.html)
-  (Chip Huyen, 2022, verified). Read the section "Detecting Data Distribution
-  Shifts" (its parts "Statistical methods" and "Time scale windows for detecting
-  shifts"), ~10 min.
+  (Chip Huyen, 2022, verified). Read the section *Detecting Data Distribution
+  Shifts* (its parts *Statistical methods* and *Time scale windows for detecting
+  shifts*), ~10 min.
 - [Kolmogorov-Smirnov Goodness-of-Fit Test](https://www.itl.nist.gov/div898/handbook/eda/section3/eda35g.htm)
   (NIST/SEMATECH e-Handbook of Statistical Methods, section 1.3.5.16, verified).
-  Read "Definition" and "Characteristics and Limitations of the K-S Test",
+  Read *Definition* and *Characteristics and Limitations of the K-S Test*,
   ~10 min. It describes the one-sample version; this module uses the two-sample
   version, which compares two sets of hours the same way.
 - [Statistical Properties of Population Stability Index](https://scholarworks.wmich.edu/dissertations/3208)
@@ -220,8 +220,8 @@ learned relationship gives for those hours.
 
 **Resources**
 - [Data Distribution Shifts and Monitoring](https://huyenchip.com/2022/02/07/data-distribution-shifts-and-monitoring.html)
-  (Chip Huyen, 2022, verified). Read the section "Types of Data Distribution
-  Shifts", ~7 min: covariate shift (her name for data drift), label shift, and
+  (Chip Huyen, 2022, verified). Read the section *Types of Data Distribution
+  Shifts*, ~7 min: covariate shift (her name for data drift), label shift, and
   concept drift, "same input, different output".
 
 **Exercise type:** which-drift-is-it cases: given a claim about why the error
@@ -255,8 +255,8 @@ one, and the predictions' mix caught 1 of the 15.
 
 **Resources**
 - [Data Distribution Shifts and Monitoring](https://huyenchip.com/2022/02/07/data-distribution-shifts-and-monitoring.html)
-  (Chip Huyen, 2022, verified). Read the section "Natural Labels and Feedback
-  Loop", ~4 min: how long the outcomes take to arrive (the feedback loop length),
+  (Chip Huyen, 2022, verified). Read the section *Natural Labels and Feedback
+  Loop*, ~4 min: how long the outcomes take to arrive (the feedback loop length),
   and why outcomes that take weeks or months do not help to find a problem early.
 
 **Exercise type:** early-warning cases: given a claim about what an early signal
@@ -297,7 +297,7 @@ with no decay, crosses every MAE line.
 - [Alerting on SLOs](https://sre.google/workbook/alerting-on-slos/)
   (Google's Site Reliability Workbook, chapter 5, 2018, verified; an SLO, service
   level objective, is a target for how reliable a service must be). Read the
-  section "Alerting Considerations", ~2 min: the 4 things to weigh in any alert,
+  section *Alerting Considerations*, ~2 min: the 4 things to weigh in any alert,
   precision (the share of alerts that were real), recall (the share of real
   problems alerted), detection time (how soon the alert fires) and reset time (how
   long it keeps firing after the problem is fixed).
@@ -323,10 +323,20 @@ are decisions with costs, and they can be compared on past data before any is
 chosen.
 
 **Worked example**
-Real re-fits on the bike data: each strategy replayed over the 18 live months,
-with its error month by month next to the model that was never retrained.
+Real re-fits on the bike data, each strategy replayed over the 18 live months.
+Retraining every month on all the hours so far lowers the average MAE from 81.7
+(never retrained) to 59.4; training on the last 3 months only lowers it to 43.3,
+but has the highest MAE of the 4 choices in November 2012.
+On the last 3 months, retraining only when Module 5's threshold fires reaches
+45.5 with 11 retrainings, vs. 43.3 with 18 every month; every quarter reaches
+54.6 with 6 retrainings.
 
-**Resources:** chosen and verified when the module is built.
+**Resources**
+- [Rules of Machine Learning](https://developers.google.com/machine-learning/guides/rules-of-ml)
+  (Martin Zinkevich, Google, verified). Read Rule #8, *Know the freshness
+  requirements of your system*, in the section *Monitoring*, ~2 min: how much
+  performance drops when a model is a day, a week or a quarter old decides how
+  often it must be updated.
 
 **Exercise type:** pick-the-strategy cases.
 
