@@ -22,7 +22,7 @@ used: every check is written with numpy, pandas, scipy and scikit-learn.
 
 ## Progress
 
-`🟩🟩🟩🟩🟩🟩⬜⬜` **75% complete (6/8 modules)**
+`🟩🟩🟩🟩🟩🟩🟩⬜` **88% complete (7/8 modules)**
 
 ⬜ Not started · 🟨 In progress · 🟩 Completed
 
@@ -34,7 +34,7 @@ used: every check is written with numpy, pandas, scipy and scikit-learn.
 | 4 | Monitoring Before the Outcomes Arrive | Bike Sharing (shared) | 🟩 Completed | 2026-12-23 |
 | 5 | Thresholds and Alerts | Bike Sharing (shared) | 🟩 Completed | 2026-12-25 |
 | 6 | Retraining Strategies | Bike Sharing (shared) | 🟩 Completed | 2026-12-26 |
-| 7 | Champion vs Challenger | Bike Sharing (shared) | ⬜ Not started | |
+| 7 | Champion vs Challenger | Bike Sharing (shared) | 🟩 Completed | 2026-12-27 |
 | 8 | Capstone: A Monitoring Report | Bike Sharing (shared) | ⬜ Not started | |
 
 ---
@@ -358,10 +358,20 @@ A retrained model is not better by default. Swapping models on a lead that luck
 alone can produce adds risk without adding value.
 
 **Worked example**
-The model in use against a retrained challenger, on the same later months: the
-gap, its range under resampling, and the decision the rule gives.
+Before October 2011, a challenger trained on June to August 2011 missed September
+2011 by 2.9 fewer rentals per hour than the model in use, but the gap's range from
+the bootstrap of September's days ran from −2.4 to +7.9: its lowest value is below
+the swap rule's minimum gain of 1 rental per hour, so the rule kept the champion.
+Replayed at 5 decision points, the version the rule chose had the lower average
+MAE over the next 3 months at 2 of the 5 decision points.
 
-**Resources:** chosen and verified when the module is built.
+**Resources**
+- [Rules of Machine Learning](https://developers.google.com/machine-learning/guides/rules-of-ml)
+  (Martin Zinkevich, Google, verified). Read Rule #24, *Measure the delta between
+  models*, in the section *Human Analysis of the System*, ~2 min: before users see
+  a new model, run it and the model in use on the same inputs and measure how
+  different the results are; a model compared with itself should show a
+  difference close to 0.
 
 **Exercise type:** swap-or-keep cases.
 
