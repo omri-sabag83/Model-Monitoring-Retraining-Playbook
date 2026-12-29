@@ -22,7 +22,7 @@ used: every check is written with numpy, pandas, scipy and scikit-learn.
 
 ## Progress
 
-`🟩🟩🟩🟩🟩🟩🟩⬜` **88% complete (7/8 modules)**
+`🟩🟩🟩🟩🟩🟩🟩🟩` **100% complete (8/8 modules)**
 
 ⬜ Not started · 🟨 In progress · 🟩 Completed
 
@@ -35,7 +35,7 @@ used: every check is written with numpy, pandas, scipy and scikit-learn.
 | 5 | Thresholds and Alerts | Bike Sharing (shared) | 🟩 Completed | 2026-12-25 |
 | 6 | Retraining Strategies | Bike Sharing (shared) | 🟩 Completed | 2026-12-26 |
 | 7 | Champion vs Challenger | Bike Sharing (shared) | 🟩 Completed | 2026-12-27 |
-| 8 | Capstone: A Monitoring Report | Bike Sharing (shared) | ⬜ Not started | |
+| 8 | Capstone: A Monitoring Report | Bike Sharing (shared) | 🟩 Completed | 2026-12-29 |
 
 ---
 
@@ -392,9 +392,24 @@ The analyst's output is not a chart but a decision and the evidence for it,
 written for the team that owns the model.
 
 **Worked example**
-A monitoring report for one chosen live month, start to finish.
+A monitoring report on October 2012 for version 1, the model trained on January
+to May 2011 and never retrained. Its MAE (mean absolute error, its average miss
+in rentals per hour) was 134.7, 4.1 times its MAE at the launch check (June 2011,
+graded before it went live), and every month since October 2011 is worse beyond
+chance. Two inputs drifted a little (humidity and wind speed). Against October
+2011, almost the whole rise in MAE is a change inside the same kind of hour
+(+87.7 of +88.4), not a change in the mix of hours: concept drift, the same
+inputs now bringing more rentals. A version retrained on July to September 2012
+missed October by 45.5, beyond chance better, so the report says replace version
+1, then retrain on the last 3 months every month.
 
-**Resources:** chosen and verified when the module is built.
+**Resources**
+- [Revised Guidance on Model Risk Management](https://www.federalreserve.gov/supervisionreg/srletters/SR2602a1.pdf)
+  (Federal Reserve, FDIC and OCC, the US bank regulators, SR letter 26-2, April
+  2026, verified). Read *Outcomes Analysis* and *Ongoing Model Monitoring* in
+  section V, pages 9 to 10, ~3 min: what a bank is expected to check on a model
+  in use, and that a model that no longer performs as expected may need
+  adjustment or redevelopment.
 
 **Exercise type:** the report itself, delivered fully worked.
 

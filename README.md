@@ -17,6 +17,7 @@ The program, progress table and per-module detail are in
 | 5 | `05_thresholds_and_alerts.ipynb` | How high must a month's MAE be before acting? Thresholds from the launch check's own ups and downs; false alarms against late alarms on built months; the cheapest rule from the ratio of the 2 mistakes' costs; why a busy month can look decayed |
 | 6 | `06_retraining_strategies.ipynb` | When and on which hours to retrain? Never vs. every month; all the hours so far vs. a recent window; every month, every quarter or when the alert fires, weighed by error, number of retrainings and how far the predictions shift |
 | 7 | `07_champion_vs_challenger.ipynb` | Is the retrained model really better? The champion and a challenger graded on the same unseen month; the gap's range from a paired bootstrap of the days; a swap rule with a minimum gain, tested on a twin with a known answer; 5 quarterly decisions checked against the months that followed |
+| 8 | `08_monitoring_report.ipynb` | One month's monitoring report, built from Modules 1 to 7: what changed, why, how sure we are, and what to do; replace the model or keep it, how often to retrain, and research leads |
 
 ## Dataset
 
