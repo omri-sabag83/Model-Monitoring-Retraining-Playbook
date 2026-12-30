@@ -34,7 +34,7 @@ used: every check is written with numpy, pandas, scipy and scikit-learn.
 | 4 | Monitoring Before the Outcomes Arrive | Bike Sharing (shared) | 🟩 Completed | 2026-12-23 |
 | 5 | Thresholds and Alerts | Bike Sharing (shared) | 🟩 Completed | 2026-12-25 |
 | 6 | Retraining Strategies | Bike Sharing (shared) | 🟩 Completed | 2026-12-26 |
-| 7 | Champion vs Challenger | Bike Sharing (shared) | 🟩 Completed | 2026-12-27 |
+| 7 | Champion vs. Challenger | Bike Sharing (shared) | 🟩 Completed | 2026-12-27 |
 | 8 | Capstone: A Monitoring Report | Bike Sharing (shared) | 🟩 Completed | 2026-12-29 |
 
 ---
@@ -85,7 +85,7 @@ Each step is tagged:
    already in the file, so a module can grade them all in one go, as if each one
    had just ended.
 
-The windows and the model are fixed once in `common.py`, so every module uses
+The 3 time frames (the training hours, the launch check, the live months) and the model are fixed once in `common.py`, so every module uses
 the same hours and the same starting model.
 
 ---
@@ -197,8 +197,8 @@ has changed?"
 - **Concept drift**: hours with the same inputs get a different outcome than
   before
 - Splitting a month's change in error into the part due to its mix of inputs
-  and the part due to a changed relationship (the rate vs mix split)
-- Mechanism vs real-world cause: the data can show *that* rentals rose for the
+  and the part due to a changed relationship (the rate vs. mix split)
+- Mechanism vs. real-world cause: the data can show *that* rentals rose for the
   same kind of hour, not *why*
 
 **Why it matters**
@@ -272,7 +272,7 @@ the model until then?"
 **Concepts**
 - Setting a threshold for "the model has decayed" from the launch period's own
   ups and downs
-- False alarms vs late alarms: the trade-off every threshold makes
+- False alarms vs. late alarms: the trade-off every threshold makes
 - Choosing a threshold by the cost of each mistake: only the ratio of the 2
   costs decides
 - Season: a month can look worse only because it is a different time of year
@@ -313,7 +313,7 @@ big enough to act on?"
 
 **Concepts**
 - Retraining = fitting the same kind of model again on newer data
-- Never vs on a schedule (every month, every quarter) vs when an alert fires
+- Never vs. on a schedule (every month, every quarter) vs. when an alert fires
 - Which hours to train on: all history, or a recent window only
 - The trade-offs: error, number of retrainings, and stability of the predictions
 
@@ -345,7 +345,7 @@ you decide?"
 
 ---
 
-## <u>Module 7 — Champion vs Challenger</u>
+## <u>Module 7 — Champion vs. Challenger</u>
 
 **Concepts**
 - The **champion** (the model in use) and a **challenger** (a retrained or new

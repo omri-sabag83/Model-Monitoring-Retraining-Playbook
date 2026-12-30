@@ -12,7 +12,7 @@ The program, progress table and per-module detail are in
 |---|----------|-------|
 | 1 | `01_why_models_decay.ipynb` | Monthly grades against a launch check: MAE, bias, relative error; is the decay beyond chance? |
 | 2 | `02_data_drift.ipynb` | Did the inputs move? PSI and KS test by hand against the training months' own spread; why a p-value flags tiny gaps at hundreds of hours |
-| 3 | `03_concept_drift.ipynb` | Same inputs, different outcome? The MAE's rise split into input mix vs relationship change (rate vs mix), tested on built cases with a known answer |
+| 3 | `03_concept_drift.ipynb` | Same inputs, different outcome? The MAE's rise split into input mix vs. relationship change (rate vs. mix), tested on built cases with a known answer |
 | 4 | `04_monitoring_before_outcomes.ipynb` | What can be watched before the outcomes arrive? Three early signals (inputs, the predictions' mix, the average prediction) checked against the months that really decayed; why prediction monitors cannot see concept drift |
 | 5 | `05_thresholds_and_alerts.ipynb` | How high must a month's MAE be before acting? Thresholds from the launch check's own ups and downs; false alarms against late alarms on built months; the cheapest rule from the ratio of the 2 mistakes' costs; why a busy month can look decayed |
 | 6 | `06_retraining_strategies.ipynb` | When and on which hours to retrain? Never vs. every month; all the hours so far vs. a recent window; every month, every quarter or when the alert fires, weighed by error, number of retrainings and how far the predictions shift |
@@ -36,5 +36,5 @@ jupyter nbconvert --to notebook --execute --inplace 0*.ipynb
 ```
 
 All randomness is seeded, so re-running gives identical outputs. `common.py`
-holds the shared loader, the fixed time windows and the model. The notebooks
+holds the shared loader, the 3 fixed time frames (the training hours, the launch check, the live months) and the model. The notebooks
 keep their outputs, so every number can be read without the data.
